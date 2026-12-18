@@ -59,6 +59,12 @@ npm run web
 
 打开 `http://127.0.0.1:8787`。开发时默认访问密码为 `JenkinWoo`；公网部署必须设置自己的密码。按 Ctrl+C 停止。端口占用时可用 `npm run web -- --port 8788`；以下 systemd 和代理示例均使用默认端口 8787。
 
+## GitHub Codespaces
+
+仓库内的 `.devcontainer/devcontainer.json` 会在创建 Codespace 时安装 Node.js 依赖和 Camoufox，并在每次启动时运行 Web 工作台。Codespaces 会转发 8787 端口，端口默认保持私有；从 Codespaces 的 Ports 面板打开应用。浏览器使用无界面模式。
+
+首次启动会从示例配置创建 `config/sheerid.local.json`，并生成随机访问密码。可在 Codespace 终端运行 `cat ~/.config/sheeridverify/web-password` 查看密码。个人配置只保存在 Codespace，不会提交到仓库。Codespace 停止时应用不可访问；重新启动后使用 Ports 面板中的新链接。
+
 ## Instabox 部署
 
 将仓库代码上传或检出到 `/data/workspace/one`，然后执行：
