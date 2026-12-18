@@ -1,6 +1,6 @@
 # 部署指南
 
-项目仓库：[JenkinWoo/sheeridVerify](https://github.com/JenkinWoo/sheeridVerify)。
+项目仓库：[JenkinWoo/sheeriDVerify](https://github.com/JenkinWoo/sheeriDVerify)。
 
 本指南面向获得授权的学校教学、学术研究和流程测试。使用前阅读 [免责声明](../DISCLAIMER.md)；使用真实资料前确认授权和数据处理方式。
 
@@ -46,7 +46,7 @@ chmod 600 config/sheerid.local.json
 配置必须是标准 JSON，不支持 `//` 注释、单引号或尾随逗号。快速检查 JSON 语法：
 
 ```bash
-node --input-type=module -e 'import {readFile} from "node:fs/promises"; JSON.parse((await readFile("config/sheerid.local.json", "utf8")).replace(/^\uFEFF/, "")); console.log("JSON OK");'
+node --input-type=module -e 'import {readFile} from "node:fs/promises"; JSON.parse((await readFile("config/sheerid.local.json", "utf8")).replace(/^\\uFEFF/, "")); console.log("JSON OK");'
 ```
 
 以上语法检查命令适用于 Bash；Windows 可直接运行 `npm run web` 查看配置加载错误。通过语法检查不等于所有业务字段均有效，新任务入队时还会校验配置。
@@ -58,6 +58,12 @@ npm run web
 ```
 
 打开 `http://127.0.0.1:8787`。开发时默认访问密码为 `JenkinWoo`；公网部署必须设置自己的密码。按 Ctrl+C 停止。端口占用时可用 `npm run web -- --port 8788`；以下 systemd 和代理示例均使用默认端口 8787。
+
+## GitHub Codespaces
+
+仓库内的 `.devcontainer/devcontainer.json` 会在创建 Codespace 时安装 Node.js 依赖和 Camoufox，并在每次启动时运行 Web 工作台。Codespaces 会转发 8787 端口，端口默认保持私有；从 Codespaces 的 Ports 面板打开应用。浏览器使用无界面模式。
+
+首次启动会从示例配置创建 `config/sheerid.local.json`，并生成随机访问密码。可在 Codespace 终端运行 `cat ~/.config/sheeridverify/web-password` 查看密码。个人配置只保存在 Codespace，不会提交到仓库。Codespace 停止时应用不可 truy cập;重新启动后使用 Ports 面板中的新链接。
 
 ## Instabox 部署
 
@@ -119,7 +125,7 @@ systemctl --user status one-web --no-pager
 2. 将 [Nginx 模板](../deploy/nginx.conf.example) 放入服务器实际使用的 Nginx 配置目录。
 3. 替换 `server_name`、HTTP 跳转域名和证书路径；域名应与 `.env.web` 一致。
 4. 执行 `sudo nginx -t`，检查成功后执行 `sudo systemctl reload nginx`。
-5. 确认页面、登录、队列查询均正常，并限制不必要的网络访问。
+5. 确认页面、登录、队列接口均正常，并限制不必要的网络访问。
 
 Nginx 通过 `Host` 转发域名，应用会验证 Host、Origin 和写请求令牌。不要通过删除应用来源检查来解决代理配置错误。Instabox 已提供 HTTPS 端口入口时，无需额外部署 Nginx。
 

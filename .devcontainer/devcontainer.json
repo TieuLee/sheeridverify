@@ -1,0 +1,13 @@
+{
+  "name": "sheeridVerify",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "forwardPorts": [8787],
+  "portsAttributes": {
+    "8787": {
+      "label": "sheeridVerify",
+      "onAutoForward": "notify"
+    }
+  },
+  "postCreateCommand": "npm ci && npm run browser:install",
+  "postStartCommand": "bash .devcontainer/start-web.sh"
+}
